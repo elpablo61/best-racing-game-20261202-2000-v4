@@ -23,6 +23,11 @@ for (const entry of readdirSync(out)) {
   rmSync(join(out, entry), { recursive: true, force: true });
 }
 
+// Fail loudly instead of copying nothing if the game folder is missing.
+if (!existsSync(join(here, 'game'))) {
+  throw new Error('game/ source directory is missing next to main.ts');
+}
+
 cpSync(join(here, 'game'), join(out, 'game'), { recursive: true });
 mkdirSync(join(out, 'screenshots'), { recursive: true });
 if (existsSync(join(here, 'screenshots'))) {
