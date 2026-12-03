@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Midnight Neon Grand Prix</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="stage">
+  <canvas id="game" width="1280" height="720"></canvas>
+  <div id="hud" class="hidden">
+    <div id="hud-lap" class="hud-box">LAP <span id="lap">1</span>/3</div>
+    <div id="hud-pos" class="hud-box"><span id="pos">6</span><span id="pos-suffix">th</span><span class="hud-sub"> / 6</span></div>
+    <div id="hud-time" class="hud-box"><span id="time">0:00.00</span><span class="hud-sub" id="best"></span></div>
+    <div id="hud-speed"><span id="speed">0</span><span class="hud-unit"> km/h</span></div>
+    <div id="hud-nitro"><div id="nitro-fill"></div><span id="nitro-label">NITRO [SHIFT]</span></div>
+    <canvas id="minimap" width="220" height="150"></canvas>
+    <div id="hud-track">NEON DOWNTOWN</div>
+  </div>
+  <div id="banner" class="hidden"></div>
+  <div id="menu">
+    <h1>MIDNIGHT<br><span>NEON</span> GRAND PRIX</h1>
+    <p class="tagline">Wet streets. Neon glow. Six cars. Three laps. One winner.</p>
+    <div id="track-pick">
+      <button class="track-btn selected" data-track="0">1 &middot; NEON DOWNTOWN<br><span>Twisty city loop &mdash; 3.9 km</span></button>
+      <button class="track-btn" data-track="1">2 &middot; SKYLINE HARBOR<br><span>Sweepers &amp; hairpin &mdash; 4.4 km</span></button>
+    </div>
+    <p class="controls">ARROWS / WASD drive &nbsp;&middot;&nbsp; SPACE drift &nbsp;&middot;&nbsp; SHIFT nitro &nbsp;&middot;&nbsp; R restart &nbsp;&middot;&nbsp; M mute</p>
+    <p class="start-hint">Press ENTER or click to race</p>
+    <div id="car-pick"></div>
+  </div>
+  <div id="results" class="hidden">
+    <h2 id="results-title">RACE COMPLETE</h2>
+    <table id="results-table"></table>
+    <p class="start-hint">Press ENTER for the next track &nbsp;&middot;&nbsp; R to retry</p>
+  </div>
+</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
